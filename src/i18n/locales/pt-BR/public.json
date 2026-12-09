@@ -52,7 +52,26 @@
     "routeUnavailable": "A rota selecionada não foi encontrada ou não está ativa no sistema.",
     "allRoutes": "Ver Todas as Rotas",
     "availableRoutes": "Ver Rotas Disponíveis",
-    "start": "Sua Jornada Está Prestes a Começar!"
+    "start": "Sua Jornada Está Prestes a Começar!",
+    "listIntro": "Viaje por Mato Grosso do Sul, colecione selos virtuais e desbloqueie benefícios exclusivos com os parceiros do Descubra MS.",
+    "listRoutes": "Roteiros",
+    "ranking": "Ranking",
+    "routesLoading": "Carregando rotas…",
+    "emptyRoutes": "Nenhuma Rota Disponível",
+    "emptyIntro": "Ainda não há roteiros publicados para o Passaporte Digital. Volte em breve — novas experiências em Mato Grosso do Sul são adicionadas regularmente.",
+    "explore": "Explorar Descubra MS",
+    "points": "{{count}} pontos",
+    "details": "Ver Detalhes",
+    "begin": "Iniciar Rota",
+    "accountStep": "1. Crie sua conta",
+    "accountInfo": "Entre ou cadastre-se no Descubra Mato Grosso do Sul para ativar seu passaporte digital e salvar suas rotas favoritas.",
+    "chooseStep": "2. Escolha uma rota oficial",
+    "chooseInfo": "Selecione um roteiro oficial (Pantanal, Bonito, Campo Grande etc.), veja os pontos da rota e prepare-se para a jornada.",
+    "visitStep": "3. Visite os pontos e carimbe seu passaporte",
+    "visitInfo": "Em cada parada, o sistema valida sua presença por geolocalização e, em alguns parceiros, pede um código informado no balcão. Ao completar a rota, você ganha selos, pontos e pode desbloquear benefícios.",
+    "retry": "Tente novamente mais tarde.",
+    "routeId": "ID da rota:",
+    "configure": "Configurar Rotas (Admin)"
   },
   "regions": {
     "loading": "Carregando regiões turísticas…",
@@ -62,7 +81,10 @@
     "featured": "Destaque",
     "city_one": "{{count}} cidade",
     "city_other": "{{count}} cidades",
-    "explore": "Explorar região"
+    "explore": "Explorar região",
+    "map": "Ver Mapa Turístico Completo",
+    "mapLoading": "Carregando mapa…",
+    "mapError": "Não foi possível carregar o mapa."
   },
   "events": {
     "title": "Eventos",

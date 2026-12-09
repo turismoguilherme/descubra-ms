@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { TouristRegion2025 } from '@/data/touristRegions2025';
 import { useTouristRegions } from '@/hooks/useTouristRegions';
 import { annotateSvgRegions, highlightSvgRegion } from './msMapRegion';
+import { useTranslation } from 'react-i18next';
 
 interface MSInteractiveMapProps {
   onRegionClick: (region: TouristRegion2025) => void;
@@ -16,6 +17,7 @@ const MSInteractiveMap: React.FC<MSInteractiveMapProps> = ({
   selectedRegion,
   className = '',
 }) => {
+  const { t } = useTranslation('public');
   const { regions: touristRegions } = useTouristRegions();
   const [svgContent, setSvgContent] = useState<string | null>(null);
   const [hoveredRegion, setHoveredRegion] = useState<string | null>(null);
@@ -101,32 +103,47 @@ const MSInteractiveMap: React.FC<MSInteractiveMapProps> = ({
       callbacksRef.current.onRegionClick(region);
     };
 
+    const handleFocus = (event: FocusEvent) => {
+      const region = regionFromTarget(event.target);
+      if (!region) return;
+      setHoveredRegion(region.slug);
+      callbacksRef.current.onRegionHover?.(region);
+    };
+    const handleBlur = () => {
+      setHoveredRegion(null);
+      callbacksRef.current.onRegionHover?.(null);
+    };
+
     svg.querySelectorAll<SVGPathElement>('path[data-region]').forEach((path) => {
       path.setAttribute('tabindex', '0');
       path.setAttribute('role', 'button');
       const region = touristRegions.find((item) => item.slug === path.dataset.region);
-      if (region) path.setAttribute('aria-label', `Explorar ${region.name}`);
+      if (region) path.setAttribute('aria-label', `${t('regions.explore')}: ${region.name}`);
     });
 
     svg.addEventListener('click', handleClick);
     svg.addEventListener('mouseover', handleMouseOver);
     svg.addEventListener('mouseout', handleMouseOut);
     svg.addEventListener('keydown', handleKeyDown);
+    svg.addEventListener('focusin', handleFocus);
+    svg.addEventListener('focusout', handleBlur);
 
     return () => {
       svg.removeEventListener('click', handleClick);
       svg.removeEventListener('mouseover', handleMouseOver);
       svg.removeEventListener('mouseout', handleMouseOut);
       svg.removeEventListener('keydown', handleKeyDown);
+      svg.removeEventListener('focusin', handleFocus);
+      svg.removeEventListener('focusout', handleBlur);
     };
-  }, [svgContent, touristRegions, regionFromTarget]);
+  }, [svgContent, touristRegions, regionFromTarget, t]);
 
   const activeSlug = hoveredRegion || selectedRegion || null;
 
   useEffect(() => {
     const svg = containerRef.current?.querySelector('svg');
     if (svg) highlightSvgRegion(svg, activeSlug);
-  }, [activeSlug, svgContent]);
+  }, [activeSlug, svgContent, touristRegions]);
 
   const activeRegion = activeSlug ? touristRegions.find((region) => region.slug === activeSlug) : null;
 
@@ -144,13 +161,13 @@ const MSInteractiveMap: React.FC<MSInteractiveMapProps> = ({
           <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-gray-50">
             <div className="text-center">
               <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-ms-primary-blue border-t-transparent" />
-              <p className="mt-4 text-sm text-gray-600">Carregando mapa...</p>
+              <p className="mt-4 text-sm text-gray-600">{t('regions.mapLoading')}</p>
             </div>
           </div>
         )}
         {loadError && !isLoading && (
           <div className="absolute inset-0 flex items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 p-6 text-center">
-            <p className="font-medium text-gray-600">Não foi possível carregar o mapa.</p>
+            <p className="font-medium text-gray-600">{t('regions.mapError')}</p>
           </div>
         )}
       </div>
@@ -158,7 +175,7 @@ const MSInteractiveMap: React.FC<MSInteractiveMapProps> = ({
       {activeRegion && !selectedRegion && (
         <div className="pointer-events-none absolute right-4 top-4 z-20 rounded-lg border-l-4 border-ms-primary-blue bg-white px-4 py-3 shadow-xl">
           <p className="font-bold text-gray-800">{activeRegion.name}</p>
-          <p className="mt-1 text-xs text-gray-500">Clique para explorar</p>
+          <p className="mt-1 text-xs text-gray-500">{t('regions.explore')}</p>
         </div>
       )}
     </div>

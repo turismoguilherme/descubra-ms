@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import UniversalLayout from '@/components/layout/UniversalLayout';
 import PassportProfileGate from '@/components/passport/PassportProfileGate';
@@ -37,6 +38,7 @@ const PassaporteLista = () => {
   
   const [routes, setRoutes] = useState<PassaporteRoute[]>([]);
   const [loading, setLoading] = useState(true);
+  const { t } = useTranslation('public');
   const navigate = useNavigate();
   const { toast } = useToast();
   // Buscar rotas diretamente, sem usar o hook
@@ -209,7 +211,7 @@ const PassaporteLista = () => {
         <div className="bg-gray-50 flex items-center justify-center py-16">
           <div className="text-center">
             <Compass className="w-16 h-16 mx-auto mb-4 animate-spin text-ms-primary-blue" />
-            <p className="text-lg text-gray-600">Carregando rotas...</p>
+            <p className="text-lg text-gray-600">{t('passport.routesLoading')}</p>
           </div>
         </div>
       </UniversalLayout>
@@ -226,11 +228,10 @@ const PassaporteLista = () => {
           {/* Header */}
           <div className="text-center mb-10">
             <h1 className="text-4xl font-bold text-ms-primary-blue mb-4">
-              Passaporte Digital
+              {t('passport.title')}
             </h1>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Viaje por Mato Grosso do Sul, colecione selos virtuais e desbloqueie benefícios
-              exclusivos com os parceiros do Descubra MS.
+              {t('passport.listIntro')}
             </p>
           </div>
 
@@ -238,15 +239,15 @@ const PassaporteLista = () => {
             <TabsList className="grid w-full max-w-lg mx-auto grid-cols-3 mb-8">
               <TabsTrigger value="routes" className="gap-2">
                 <Compass className="h-4 w-4" />
-                Roteiros
+                {t('passport.listRoutes')}
               </TabsTrigger>
               <TabsTrigger value="ranking" className="gap-2">
                 <Trophy className="h-4 w-4" />
-                Ranking
+                {t('passport.ranking')}
               </TabsTrigger>
               <TabsTrigger value="rewards" className="gap-2">
                 <Gift className="h-4 w-4" />
-                Recompensas
+                {t('passport.rewards')}
               </TabsTrigger>
             </TabsList>
 
@@ -263,32 +264,28 @@ const PassaporteLista = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Card className="border-ms-primary-blue/20 bg-white">
               <CardHeader className="pb-2">
-                <CardTitle className="text-base text-ms-primary-blue">1. Crie sua conta</CardTitle>
+                <CardTitle className="text-base text-ms-primary-blue">{t('passport.accountStep')}</CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-gray-600">
-                Entre ou cadastre-se no Descubra Mato Grosso do Sul para ativar seu passaporte
-                digital e salvar suas rotas favoritas.
+                {t('passport.accountInfo')}
               </CardContent>
             </Card>
             <Card className="border-ms-primary-blue/20 bg-white">
               <CardHeader className="pb-2">
-                <CardTitle className="text-base text-ms-primary-blue">2. Escolha uma rota oficial</CardTitle>
+                <CardTitle className="text-base text-ms-primary-blue">{t('passport.chooseStep')}</CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-gray-600">
-                Selecione um roteiro oficial (Pantanal, Bonito, Campo Grande etc.), veja os pontos da
-                rota e prepare-se para a jornada.
+                {t('passport.chooseInfo')}
               </CardContent>
             </Card>
             <Card className="border-ms-primary-blue/20 bg-white">
               <CardHeader className="pb-2">
                 <CardTitle className="text-base text-ms-primary-blue">
-                  3. Visite os pontos e carimbe seu passaporte
+                  {t('passport.visitStep')}
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-gray-600">
-                Em cada parada, o sistema valida sua presença por geolocalização e, em alguns parceiros,
-                pede um código informado no balcão. Ao completar a rota, você ganha selos, pontos e pode
-                desbloquear benefícios.
+                {t('passport.visitInfo')}
               </CardContent>
             </Card>
           </div>
@@ -297,16 +294,15 @@ const PassaporteLista = () => {
           {routes.length === 0 ? (
             <div className="text-center py-16 bg-white rounded-lg shadow-lg p-8">
               <div className="text-6xl mb-4">🗺️</div>
-              <h2 className="text-2xl font-bold mb-4">Nenhuma Rota Disponível</h2>
+              <h2 className="text-2xl font-bold mb-4">{t('passport.emptyRoutes')}</h2>
               <p className="text-gray-600 mb-6 max-w-md mx-auto">
-                Ainda não há roteiros publicados para o Passaporte Digital. Volte em breve —
-                novas experiências em Mato Grosso do Sul são adicionadas regularmente.
+                {t('passport.emptyIntro')}
               </p>
               <Button
                 onClick={() => navigate('/descubrams')}
                 className="mt-4"
               >
-                Explorar Descubra MS
+                {t('passport.explore')}
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
@@ -332,7 +328,7 @@ const PassaporteLista = () => {
                   <Badge
                     className={`absolute top-4 right-4 z-10 ${getDifficultyColor(route.difficulty)}`}
                   >
-                    {route.difficulty}
+                    {t(route.difficulty === 'Difícil' ? 'route.hard' : ['Médio', 'Média'].includes(route.difficulty) ? 'route.medium' : 'route.easy')}
                   </Badge>
                 </div>
                 
@@ -350,13 +346,13 @@ const PassaporteLista = () => {
                       </div>
                       <div className="flex items-center">
                         <Star className="w-4 h-4 mr-1" />
-                        {route.checkpoints} pontos
+                        {t('passport.points', { count: route.checkpoints })}
                       </div>
                     </div>
                     
                     <div className="space-y-2">
                       <div className="flex justify-between text-sm">
-                        <span>Progresso</span>
+                        <span>{t('route.progress')}</span>
                         <span>{route.progress}%</span>
                       </div>
                       <div className="w-full bg-gray-200 rounded-full h-2">
@@ -382,7 +378,7 @@ const PassaporteLista = () => {
                         }
                       }}
                     >
-                        {route.completed ? 'Ver Detalhes' : 'Iniciar Rota'}
+                        {t(route.completed ? 'passport.details' : 'passport.begin')}
                         <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
                   </div>

@@ -52,7 +52,26 @@
     "routeUnavailable": "The selected route was not found or is not active.",
     "allRoutes": "View All Routes",
     "availableRoutes": "View Available Routes",
-    "start": "Your Journey Is About to Begin!"
+    "start": "Your Journey Is About to Begin!",
+    "listIntro": "Travel through Mato Grosso do Sul, collect virtual stamps and unlock exclusive benefits with Descubra MS partners.",
+    "listRoutes": "Routes",
+    "ranking": "Ranking",
+    "routesLoading": "Loading routes…",
+    "emptyRoutes": "No Routes Available",
+    "emptyIntro": "No Digital Passport routes have been published yet. Come back soon for new experiences in Mato Grosso do Sul.",
+    "explore": "Explore Descubra MS",
+    "points": "{{count}} checkpoints",
+    "details": "View Details",
+    "begin": "Start Route",
+    "accountStep": "1. Create your account",
+    "accountInfo": "Sign in or register with Descubra Mato Grosso do Sul to activate your digital passport and save your favorite routes.",
+    "chooseStep": "2. Choose an official route",
+    "chooseInfo": "Select an official route (Pantanal, Bonito, Campo Grande and more), view its checkpoints and prepare for your journey.",
+    "visitStep": "3. Visit checkpoints and stamp your passport",
+    "visitInfo": "At each stop, your presence is verified through geolocation and some partners request a code provided at the counter. Complete the route to earn stamps, points and unlock benefits.",
+    "retry": "Please try again later.",
+    "routeId": "Route ID:",
+    "configure": "Configure Routes (Admin)"
   },
   "regions": {
     "loading": "Loading tourist regions…",
@@ -62,7 +81,10 @@
     "featured": "Featured",
     "city_one": "{{count}} city",
     "city_other": "{{count}} cities",
-    "explore": "Explore region"
+    "explore": "Explore region",
+    "map": "View Full Tourist Map",
+    "mapLoading": "Loading map…",
+    "mapError": "Unable to load map."
   },
   "events": {
     "title": "Events",

@@ -5,5 +5,5 @@ export function checkpointInfoPath(routeId: string, checkpointId: string): strin
 
 export function checkpointInfoUrl(routeId: string, checkpointId: string): string {
   // Physical signs must not point to a temporary preview or local development host.
-  return new URL(checkpointInfoPath(routeId, checkpointId), 'https://descubra-ms.lovable.app').href;
+  return new URL(checkpointInfoPath(routeId, checkpointId), 'https://descubrams.com').href;
 }

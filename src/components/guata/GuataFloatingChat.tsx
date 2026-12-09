@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useGuataAvatar } from '@/hooks/useGuataAvatar';
-import { GuataExperience } from '@/pages/Guata';
+import GuataExperience from './GuataExperience';
 
 export default function GuataFloatingChat() {
   const { t } = useTranslation('public');
@@ -50,7 +50,7 @@ export default function GuataFloatingChat() {
   return (
     <div className="fixed bottom-5 right-4 z-40 flex flex-col items-end gap-3">
       {open && (
-        <div ref={panel} role="dialog" aria-label={t('guata.dialog')} className="w-[min(400px,calc(100vw-2rem))] h-[min(580px,calc(100dvh-7rem))] rounded-lg overflow-hidden shadow-xl bg-ms-primary-blue flex flex-col">
+        <div ref={panel} role="dialog" aria-label={t('guata.dialog')} className="w-[min(400px,calc(100vw-2rem))] h-[min(580px,calc(100dvh-9rem))] rounded-lg overflow-hidden shadow-xl bg-ms-primary-blue flex flex-col">
           <div className="flex items-center justify-between px-4 py-2 bg-ms-primary-blue text-primary-foreground">
             <span className="font-semibold">{t('guata.talk')}</span>
             <div className="flex gap-1">

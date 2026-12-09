@@ -1,12 +1,11 @@
 import { useSyncExternalStore } from 'react';
-import { guataTrueApiService } from '@/services/ai';
-import { platformContentService } from '@/services/admin/platformContentService';
+import { supabase } from '@/integrations/supabase/client';
+import { channelRequestSchema, channelResponseSchema } from '@/services/guata/channelContract';
 import { getGuataSessionId, resetGuataSessionId } from '@/utils/guataSession';
 import type { ChannelResponse, ChannelMessage } from '@/services/guata/channelContract';
 import type { GuataPendingMessage } from '@/utils/guataPendingAction';
 
 const KEY = 'guata_channel_conversation';
-const AGENCY_INTENT = /ag[eê]ncia|pacote|or[cç]amento|cota[cç][aã]o|contratar|fechar (a )?viagem|roteiro personalizado/i;
 
 type State = { messages: ChannelMessage[]; response: ChannelResponse | null; loading: boolean; error: string | null };
 const initial: State = { messages: [], response: null, loading: false, error: null };
@@ -15,7 +14,8 @@ function restore(): State {
   try {
     const stored = JSON.parse(sessionStorage.getItem(KEY) || 'null');
     if (!stored || !Array.isArray(stored.messages)) return initial;
-    const response = stored.response?.whatsappCta?.url ? { reply: String(stored.response.reply || ''), whatsappCta: stored.response.whatsappCta } : null;
+    const parsedResponse = channelResponseSchema.safeParse(stored.response);
+    const response = parsedResponse.success ? parsedResponse.data : null;
     return { ...initial, messages: stored.messages.slice(-40).map((m: ChannelMessage) => ({ ...m, timestamp: new Date(m.timestamp) })), response };
   } catch { return initial; }
 }
@@ -32,20 +32,6 @@ function update(next: State) {
 
 function subscribe(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; }
 
-async function agencyWhatsapp(message: string): Promise<ChannelResponse['whatsappCta']> {
-  if (!AGENCY_INTENT.test(message)) return null;
-  try {
-    const rows = await platformContentService.getContent(['viajar_contact_whatsapp']);
-    const digits = String(rows[0]?.content_value || '').replace(/\D/g, '');
-    if (digits.length < 10) return null;
-    const phone = digits.startsWith('55') ? digits : `55${digits}`;
-    const text = encodeURIComponent('Olá! Quero montar uma viagem pelo Mato Grosso do Sul.');
-    return { url: `https://wa.me/${phone}?text=${text}`, label: 'Falar com a agência no WhatsApp' };
-  } catch {
-    return null;
-  }
-}
-
 export function useGuataConversation() {
   const snapshot = useSyncExternalStore(subscribe, () => state);
   async function send(message: string, _pageContext: string, options: { userId?: string; totem?: boolean } = {}) {
@@ -53,29 +39,28 @@ export function useGuataConversation() {
     if (!text || state.loading) return;
     if (text.length > 1500) { update({ ...state, error: 'Envie mensagens com até 1.500 caracteres.' }); return; }
     const requestGeneration = generation;
-    const history = state.messages.slice(-20).map(m => m.text);
-    const isFirstUserMessage = !state.messages.some(m => m.isUser);
+    const history = state.messages.slice(-20).map(m => ({ role: m.isUser ? 'user' as const : 'assistant' as const, content: m.text }));
+    const lead = state.response?.lead;
     update({ ...state, error: null, loading: true, messages: [...state.messages, { id: crypto.randomUUID(), text, isUser: true, timestamp: new Date() }] });
     try {
-      const [result, whatsappCta] = await Promise.all([
-        guataTrueApiService.processQuestion({
-          question: text,
-          userId: options.userId || 'publico',
-          sessionId: getGuataSessionId(),
-          userLocation: 'Mato Grosso do Sul',
-          conversationHistory: history,
-          isTotemVersion: options.totem || false,
-          isFirstUserMessage,
-        }),
-        agencyWhatsapp(text),
-      ]);
+      const body = channelRequestSchema.parse({
+        sessionId: getGuataSessionId(), message: text,
+        pageContext: options.totem ? '/chatguata' : _pageContext,
+        history, ...(lead ? { lead } : {}),
+      });
+      const { data, error: requestError } = await supabase.functions.invoke('guata-channel-chat', { body });
+      if (requestError) {
+        const status = requestError.context?.status;
+        throw new Error(status === 429 ? 'Aguarde um instante antes de enviar outra mensagem.' : 'O Guatá está indisponível no momento. Tente novamente.');
+      }
+      const result = channelResponseSchema.parse(data);
       if (generation !== requestGeneration) return;
-      const answer = result.answer?.trim() || 'Não consegui montar uma resposta agora. Pode reformular a pergunta?';
+      const answer = result.reply;
       update({
         ...state,
         loading: false,
         error: null,
-        response: { reply: answer, stage: 'informacional', whatsappCta: whatsappCta ?? null },
+        response: result,
         messages: [...state.messages, { id: crypto.randomUUID(), text: answer, isUser: false, timestamp: new Date() }],
       });
     } catch (error) {

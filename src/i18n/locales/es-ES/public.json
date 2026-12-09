@@ -52,7 +52,26 @@
     "routeUnavailable": "La ruta seleccionada no se encontró o no está activa.",
     "allRoutes": "Ver Todas las Rutas",
     "availableRoutes": "Ver Rutas Disponibles",
-    "start": "¡Tu Viaje Está por Comenzar!"
+    "start": "¡Tu Viaje Está por Comenzar!",
+    "listIntro": "Viaja por Mato Grosso do Sul, colecciona sellos virtuales y desbloquea beneficios exclusivos con los socios de Descubra MS.",
+    "listRoutes": "Rutas",
+    "ranking": "Clasificación",
+    "routesLoading": "Cargando rutas…",
+    "emptyRoutes": "No Hay Rutas Disponibles",
+    "emptyIntro": "Todavía no hay rutas publicadas para el Pasaporte Digital. Vuelve pronto para descubrir nuevas experiencias en Mato Grosso do Sul.",
+    "explore": "Explorar Descubra MS",
+    "points": "{{count}} puntos",
+    "details": "Ver Detalles",
+    "begin": "Iniciar Ruta",
+    "accountStep": "1. Crea tu cuenta",
+    "accountInfo": "Inicia sesión o regístrate en Descubra Mato Grosso do Sul para activar tu pasaporte digital y guardar tus rutas favoritas.",
+    "chooseStep": "2. Elige una ruta oficial",
+    "chooseInfo": "Selecciona una ruta oficial (Pantanal, Bonito, Campo Grande y más), consulta sus puntos y prepárate para el viaje.",
+    "visitStep": "3. Visita los puntos y sella tu pasaporte",
+    "visitInfo": "En cada parada, se verifica tu presencia por geolocalización y algunos socios solicitan un código proporcionado en el mostrador. Completa la ruta para ganar sellos, puntos y desbloquear beneficios.",
+    "retry": "Inténtalo de nuevo más tarde.",
+    "routeId": "ID de la ruta:",
+    "configure": "Configurar Rutas (Admin)"
   },
   "regions": {
     "loading": "Cargando regiones turísticas…",
@@ -62,7 +81,10 @@
     "featured": "Destacado",
     "city_one": "{{count}} ciudad",
     "city_other": "{{count}} ciudades",
-    "explore": "Explorar región"
+    "explore": "Explorar región",
+    "map": "Ver Mapa Turístico Completo",
+    "mapLoading": "Cargando mapa…",
+    "mapError": "No se pudo cargar el mapa."
   },
   "events": {
     "title": "Eventos",

@@ -22,7 +22,7 @@ describe('Checkpoint validation is preserved by the new editor', () => {
   });
   it('never encodes the partner validation code in the public QR link', () => {
     const url = new URL(checkpointInfoUrl('route-id', 'checkpoint-id'));
-    expect(url.origin).toBe('https://descubra-ms.lovable.app');
+    expect(url.origin).toBe('https://descubrams.com');
     expect(url.pathname).toBe('/descubrams/passaporte/route-id');
     expect([...url.searchParams.entries()]).toEqual([['checkpoint', 'checkpoint-id'], ['info', '1']]);
   });

@@ -12,7 +12,7 @@ const Destinos = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { isMS } = useBrand();
-  const { t } = useTranslation('pages');
+  const { t } = useTranslation('public');
   const { language } = useLanguage();
   // useTouristRegions já busca traduções automaticamente baseado no idioma atual
   const { regions: touristRegions = [], error: regionsError, loading: regionsLoading } = useTouristRegions(language);
@@ -84,7 +84,7 @@ const Destinos = () => {
               <div className="animate-spin rounded-full h-20 w-20 border-4 border-ms-primary-blue/20"></div>
               <div className="animate-spin rounded-full h-20 w-20 border-4 border-t-ms-primary-blue absolute top-0"></div>
             </div>
-            <p className="text-gray-600 mt-4 text-lg">Carregando regiões turísticas...</p>
+            <p className="text-gray-600 mt-4 text-lg">{t('regions.loading')}</p>
           </div>
         </main>
       </UniversalLayout>
@@ -104,10 +104,10 @@ const Destinos = () => {
               </div>
             </div>
             <h1 className="text-5xl font-bold text-white mb-4 drop-shadow-lg">
-              {t('home.regions.title', { defaultValue: 'Regiões Turísticas' })}
+              {t('regions.title')}
             </h1>
             <p className="text-white/95 text-xl max-w-3xl mx-auto leading-relaxed">
-              {t('home.regions.description', { defaultValue: 'Descubra a diversidade de Mato Grosso do Sul através de suas regiões turísticas únicas' })}
+              {t('regions.description')}
             </p>
           </div>
         </div>
@@ -119,7 +119,7 @@ const Destinos = () => {
               <div className="bg-blue-50 rounded-2xl p-12 max-w-md mx-auto">
                 <Compass size={64} className="text-ms-primary-blue mx-auto mb-4 opacity-50" />
                 <p className="text-gray-600 text-lg mb-2">
-                  Nenhuma região turística encontrada
+                  {t('regions.empty')}
                 </p>
               </div>
             </div>
@@ -140,7 +140,7 @@ const Destinos = () => {
                     >
                       {getCoverImage(regiao) && (
                         <img
-                          src={getCoverImage(regiao)!}
+                          src={getCoverImage(regiao) || undefined}
                           alt={regiao.name}
                           className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
                           onError={(e) => {
@@ -151,11 +151,11 @@ const Destinos = () => {
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                       <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-gray-900 px-4 py-2 rounded-full text-xs font-bold shadow-xl">
-                        {regiao.cities.length} {regiao.cities.length === 1 ? 'cidade' : 'cidades'}
+                        {t('regions.city', { count: regiao.cities.length })}
                       </div>
                       {regiao.is_featured && (
                         <div className="absolute top-4 left-4 bg-amber-400 text-slate-900 px-3 py-1.5 rounded-full text-xs font-extrabold shadow-xl">
-                          Destaque
+                          {t('regions.featured')}
                         </div>
                       )}
                     </div>
@@ -197,7 +197,7 @@ const Destinos = () => {
                           )}
                         </div>
                         <div className="flex items-center gap-1 text-ms-primary-blue font-semibold text-sm group-hover:gap-2 transition-all duration-300">
-                          <span>{t('home.highlights.explore', { defaultValue: 'Explorar' })}</span>
+                          <span>{t('regions.explore')}</span>
                           <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform duration-300" />
                         </div>
                       </div>
@@ -214,7 +214,7 @@ const Destinos = () => {
               to="/descubrams/mapa-turistico" 
               className="group inline-flex items-center gap-3 bg-gradient-to-r from-ms-primary-blue to-ms-discovery-teal text-white px-10 py-5 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-110 hover:-translate-y-1"
             >
-              {t('home.highlights.viewAll', { defaultValue: 'Ver Mapa Turístico Completo' })}
+              {t('regions.map')}
               <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300" />
             </Link>
           </div>
