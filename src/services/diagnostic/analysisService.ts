@@ -5,6 +5,7 @@
  */
 
 import { QuestionnaireAnswers } from '@/types/diagnostic';
+import { normalizeQuestionnaire } from './questionnaireAdapter';
 
 export interface BusinessProfile {
   strengths: string[];
@@ -134,7 +135,7 @@ const RECOMMENDATIONS_CONFIG = {
 
 // Função para calcular perfil do negócio
 export const calculateBusinessProfile = (answers: QuestionnaireAnswers): BusinessProfile => {
-  const { businessType, businessSize, currentChallenges, goals, technicalLevel, experience } = answers;
+  const { businessType, businessSize, currentChallenges, goals, technicalLevel, experience, budget, timeline } = normalizeQuestionnaire(answers);
   
   // Análise de forças
   const strengths: string[] = [];
@@ -203,7 +204,7 @@ export const calculateBusinessProfile = (answers: QuestionnaireAnswers): Busines
 
 // Função para gerar recomendações
 export const generateRecommendations = (answers: QuestionnaireAnswers, businessProfile: BusinessProfile): Recommendation[] => {
-  const { businessType, currentChallenges, goals, budget, timeline } = answers;
+  const { businessType, currentChallenges, goals, budget } = normalizeQuestionnaire(answers);
   const recommendations: Recommendation[] = [];
   
   // Obter configurações baseadas no tipo de negócio
@@ -226,7 +227,12 @@ export const generateRecommendations = (answers: QuestionnaireAnswers, businessP
     }
     
     if (challenge === 'precos') {
-      const rec = config.revenue?.find(r => r.id === 'market-intelligence');
+      const pricingRecommendation = {
+        hotel: 'market-intelligence',
+        restaurant: 'menu-optimizer',
+        agency: 'package-optimizer',
+      }[businessType];
+      const rec = config.revenue?.find(r => r.id === pricingRecommendation) || config.revenue?.[0];
       if (rec) {
         recommendations.push({
           ...rec,
@@ -312,17 +318,17 @@ export const analyzeBusinessProfile = async (answers: QuestionnaireAnswers): Pro
   // Criar plano de implementação
   const implementationPlan = createImplementationPlan(recommendations);
   
-  // Calcular score geral
-  const overallScore = Math.round(
-    (businessProfile.potentialGrowth + 
-     recommendations.reduce((sum, r) => sum + r.confidence * 20, 0) / recommendations.length) / 2
-  );
+  // Calcular médias sem produzir NaN quando não houver recomendações
+  const averageConfidence = recommendations.length
+    ? recommendations.reduce((sum, r) => sum + r.confidence, 0) / recommendations.length
+    : 0;
+  const estimatedROI = recommendations.length
+    ? recommendations.reduce((sum, r) => sum + r.estimatedROI, 0) / recommendations.length
+    : 0;
+  const overallScore = Math.round((businessProfile.potentialGrowth + averageConfidence * 20) / 2);
   
   // Calcular potencial de crescimento
   const growthPotential = businessProfile.potentialGrowth;
-  
-  // Calcular ROI estimado
-  const estimatedROI = recommendations.reduce((sum, r) => sum + r.estimatedROI, 0) / recommendations.length;
   
   return {
     businessProfile,

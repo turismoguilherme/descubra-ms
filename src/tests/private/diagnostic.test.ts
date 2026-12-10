@@ -10,18 +10,18 @@ import { QuestionnaireAnswers } from '@/types/diagnostic';
 describe('Diagnostic Analysis Service', () => {
   const mockAnswers: QuestionnaireAnswers = {
     business_name: 'Hotel Teste',
-    business_type: 'hotel',
-    city: 'Campo Grande',
-    state: 'MS',
-    years_in_operation: '5-10',
-    number_of_employees: '10-20',
-    monthly_revenue: '50000-100000',
+    business_type: 'hospedagem',
+    location: 'Campo Grande, MS',
+    experience_years: '5_10',
+    revenue_monthly: '50k_100k',
     occupancy_rate: 'ate_30',
-    current_challenges: ['ocupacao', 'precos'],
-    goals: ['aumentar_receita', 'melhorar_ocupacao'],
-    technology_usage: ['reservas_online', 'redes_sociais'],
-    marketing_channels: ['google', 'facebook'],
-    customer_feedback: 'positivo',
+    main_challenges: ['baixa_ocupacao', 'precos'],
+    goals: 'aumentar_receita',
+    technology_usage: ['sistema_reservas', 'redes_sociais'],
+    marketing_channels: ['google_ads', 'redes_sociais'],
+    digital_presence: '3',
+    customer_service: '4',
+    sustainability: 'basicas',
     budget: 'medium',
     timeline: '3-6_meses'
   };
@@ -47,7 +47,7 @@ describe('Diagnostic Analysis Service', () => {
       expect(result.recommendations.length).toBeGreaterThan(0);
       
       // Deve ter recomendação de Revenue Optimizer se desafio é ocupação
-      if (mockAnswers.current_challenges.includes('ocupacao')) {
+      if (mockAnswers.main_challenges.includes('baixa_ocupacao')) {
         const revenueRec = result.recommendations.find(r => r.id === 'revenue-optimizer');
         expect(revenueRec).toBeDefined();
       }
@@ -68,14 +68,22 @@ describe('Diagnostic Analysis Service', () => {
       expect(result.implementationPlan.phase2).toBeInstanceOf(Array);
       expect(result.implementationPlan.phase3).toBeInstanceOf(Array);
     });
+
+    it('deve manter métricas válidas quando não houver recomendações', async () => {
+      const result = await analyzeBusinessProfile({ ...mockAnswers, main_challenges: [], goals: '' });
+
+      expect(result.recommendations).toHaveLength(0);
+      expect(result.estimatedROI).toBe(0);
+      expect(Number.isFinite(result.overallScore)).toBe(true);
+    });
   });
 
   describe('generateRecommendations', () => {
     it('deve gerar recomendações para hotel com baixa ocupação', () => {
       const answers: QuestionnaireAnswers = {
         ...mockAnswers,
-        business_type: 'hotel',
-        current_challenges: ['ocupacao']
+        business_type: 'hospedagem',
+        main_challenges: ['baixa_ocupacao']
       };
       
       const businessProfile = {
@@ -99,8 +107,8 @@ describe('Diagnostic Analysis Service', () => {
     it('deve gerar recomendações para restaurante', () => {
       const answers: QuestionnaireAnswers = {
         ...mockAnswers,
-        business_type: 'restaurant',
-        current_challenges: ['precos']
+        business_type: 'gastronomia',
+        main_challenges: ['precos']
       };
       
       const businessProfile = {

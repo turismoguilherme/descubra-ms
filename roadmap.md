@@ -14,23 +14,28 @@
 # Melhorias do Descubra MS
 
 ## Guatá e perfil
-- [ ] Manter a página Guatá e acrescentar conversa flutuante com histórico compartilhado.
-- [ ] Conectar o chat à inteligência do Guatá Channel por chamada protegida.
-- [ ] Notificar mensagens das reservas pelo WhatsApp, conforme contrato confirmado no outro sistema.
-- [ ] Sincronizar foto e avatar no menu, perfil e ranking.
-- [ ] Testar as melhorias e registrar dependências externas.
+- [x] Manter a página Guatá e acrescentar conversa flutuante com histórico compartilhado.
+- [x] Conectar o chat à inteligência do Guatá Channel por chamada protegida.
+- [x] Implementar avisos de mensagens das reservas pelo WhatsApp conforme o contrato do outro sistema.
+- [x] Implementar sincronização de foto e avatar no menu, perfil e ranking.
+- [x] Testar os fluxos públicos, a resposta real do Guatá e a suíte automatizada.
 
-- [ ] Direcionar o projeto Descubra MS para descubrams.com e revisar links legados.
-- [ ] Melhorar o seletor de idiomas e ampliar a tradução das áreas públicas.
-- [ ] Corrigir a identificação e o destaque das regiões no mapa interativo.
-- [ ] Substituir os cards de checkpoints por tabela, reordenação e edição em modal, sem alterar a validação atual.
-- [ ] Criar placa opcional com QR Code para história e check-in do atrativo.
-- [ ] Validar a etapa do Passaporte administrativo com dados reais e registrar eventuais bloqueios de acesso.
-- [ ] Validar build, testes e fluxos principais no navegador.
+- [x] Direcionar o projeto Descubra MS para descubrams.com e revisar links legados.
+- [x] Melhorar o seletor de idiomas e ampliar a tradução das áreas públicas.
+- [x] Corrigir a identificação e o destaque das regiões no mapa interativo.
+- [x] Substituir os cards de checkpoints por tabela, reordenação e edição em modal, sem alterar a validação atual.
+- [x] Criar placa opcional com QR Code para história e check-in do atrativo.
+- [x] Validar compilação, testes e fluxos públicos principais no navegador.
 
 ## Conclusão das pendências aprovadas
-- [ ] Estabilizar e executar testes do editor e da conversa compartilhada.
-- [ ] Animar o personagem existente, respeitando movimento reduzido, e integrar dicas contextuais.
-- [ ] Ampliar traduções estáticas das áreas públicas e do Guatá sem alterar conteúdo editorial salvo.
-- [ ] Confirmar dependências e remover apenas código comprovadamente obsoleto.
-- [ ] Verificar os fluxos públicos com dados reais e registrar bloqueios dos fluxos autenticados/externos.
+- [x] Estabilizar e executar testes do editor e da conversa compartilhada.
+- [x] Animar o personagem existente, respeitando movimento reduzido, e integrar dicas contextuais.
+- [x] Ampliar traduções estáticas das áreas públicas e do Guatá sem alterar conteúdo editorial salvo.
+- [x] Remover a página e a rota estáticas da Delinha e os serviços de IA substituídos.
+- [x] Corrigir os testes legados de diagnóstico e metas e remover o teste vazio de busca.
+- [x] Executar toda a suíte automatizada sem falhas.
+
+## Validações com acesso autenticado
+- [ ] Enviar mensagem em uma reserva real e confirmar o aviso no WhatsApp — bloqueado: requer usuário e reserva de teste.
+- [ ] Alterar foto ou avatar e confirmar a atualização no menu e ranking sem recarregar — bloqueado: requer login de teste.
+- [ ] Criar ou editar um checkpoint real e imprimir sua placa com QR — bloqueado: requer login de administrador.

@@ -5,6 +5,12 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { goalsTrackingService, BusinessGoal } from '@/services/private/goalsTrackingService';
 import { goalsAlertsService } from '@/services/private/goalsAlertsService';
+import { resetGoalsDatabase } from './mockGoalsDatabase';
+
+vi.mock('@/integrations/supabase/client', async () => {
+  const { goalsSupabaseMock } = await import('./mockGoalsDatabase');
+  return { supabase: goalsSupabaseMock };
+});
 
 describe('Goals Tracking Service', () => {
   const mockUserId = 'test-user-id';
@@ -21,6 +27,7 @@ describe('Goals Tracking Service', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    resetGoalsDatabase();
   });
 
   describe('createGoal', () => {
@@ -152,8 +159,9 @@ describe('Goals Tracking Service', () => {
       const activeGoals = await goalsTrackingService.getUserGoals(mockUserId, 'active');
       const completedGoals = await goalsTrackingService.getUserGoals(mockUserId, 'completed');
       
-      expect(activeGoals.every(g => g.status === 'active')).toBe(true);
-      expect(completedGoals.every(g => g.status === 'completed')).toBe(true);
+      expect(activeGoals).toHaveLength(0);
+      expect(completedGoals).toHaveLength(1);
+      expect(completedGoals[0].status).toBe('completed');
     });
   });
 });
